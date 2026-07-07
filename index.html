@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Test Your Knowledge</title>
+    <meta name="description" content="An interactive quiz application testing knowledge across multiple categories.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <div class="glass-panel">
+                <div class="logo">
+                    <i class='bx bx-brain'></i>
+                    <h1>QuizMaster</h1>
+                </div>
+                <p class="subtitle">Challenge yourself across various topics!</p>
+                
+                <div class="form-group">
+                    <label for="category-select">Select Category</label>
+                    <div class="select-wrapper">
+                        <select id="category-select">
+                            <option value="All">Mixed Categories</option>
+                            <option value="Technology">Technology</option>
+                            <option value="General Knowledge">General Knowledge</option>
+                            <option value="Science">Science</option>
+                        </select>
+                        <i class='bx bx-chevron-down'></i>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button id="start-btn" class="btn btn-primary">
+                        <span>Start Quiz</span> <i class='bx bx-rocket'></i>
+                    </button>
+                    <button id="view-leaderboard-home-btn" class="btn btn-secondary">
+                        <i class='bx bx-trophy'></i> <span>Leaderboard</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="glass-panel quiz-glass-panel">
+                <div class="quiz-header">
+                    <div class="quiz-info">
+                        <span id="current-category" class="badge">Category</span>
+                        <span id="question-counter" class="counter">1 / 10</span>
+                    </div>
+                    <div class="timer-container">
+                        <div class="timer-circle">
+                            <svg>
+                                <circle cx="25" cy="25" r="20"></circle>
+                                <circle cx="25" cy="25" r="20" id="timer-progress"></circle>
+                            </svg>
+                            <div id="time-left" class="time-text">15</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question-container">
+                    <h2 id="question-text">Question goes here?</h2>
+                </div>
+
+                <div id="options-container" class="options-container">
+                    <!-- Options will be injected by JS -->
+                </div>
+                
+                <div class="quiz-footer">
+                    <div class="score-display">Score: <span id="current-score">0</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="glass-panel result-glass-panel">
+                <div class="result-header">
+                    <i class='bx bxs-party result-icon'></i>
+                    <h2>Quiz Completed!</h2>
+                </div>
+                
+                <div class="score-cards">
+                    <div class="score-card total">
+                        <span class="label">Final Score</span>
+                        <span id="final-score" class="value">0</span>
+                    </div>
+                    <div class="score-card details">
+                        <div class="detail correct">
+                            <i class='bx bx-check-circle'></i> <span id="correct-answers">0</span> Correct
+                        </div>
+                        <div class="detail incorrect">
+                            <i class='bx bx-x-circle'></i> <span id="wrong-answers">0</span> Wrong
+                        </div>
+                    </div>
+                </div>
+
+                <div class="save-score-section">
+                    <h3>Save Your Score</h3>
+                    <div class="input-group">
+                        <input type="text" id="username-input" placeholder="Enter your name" maxlength="15" autocomplete="off">
+                        <button id="save-score-btn" class="btn btn-primary" disabled>Save</button>
+                    </div>
+                    <p id="save-msg" class="message"></p>
+                </div>
+
+                <div class="btn-group result-btns">
+                    <button id="play-again-btn" class="btn btn-primary">
+                        <i class='bx bx-refresh'></i> <span>Play Again</span>
+                    </button>
+                    <button id="view-leaderboard-result-btn" class="btn btn-secondary">
+                        <i class='bx bx-trophy'></i> <span>Leaderboard</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div id="leaderboard-screen" class="screen">
+            <div class="glass-panel leaderboard-glass-panel">
+                <div class="leaderboard-header">
+                    <i class='bx bxs-trophy gold'></i>
+                    <h2>Top Scores</h2>
+                </div>
+                
+                <div class="leaderboard-list">
+                    <table id="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Name</th>
+                                <th>Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- Leaderboard data goes here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <button id="back-home-btn" class="btn btn-secondary mt-large">
+                    <i class='bx bx-home-alt'></i> <span>Back to Home</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
